@@ -1,0 +1,49 @@
+ML PROJECT
+step-1:
+cd C:\Users\arjun\OneDrive\Desktop\vehicle-telematics\backend
+venv\Scripts\activate
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+step-2:
+cd C:\Users\arjun\OneDrive\Desktop\vehicle-telematics\frontend
+npm run dev
+
+step-3:
+cd C:\Users\arjun\OneDrive\Desktop\vehicle-telematics\mobile
+npx expo start
+(scan in mobile)
+
+step-4:
+http://localhost:5173
+
+
+
+
+Presentation Day Checklist
+Before you present:
+
+Connect laptop to phone hotspot
+Run ipconfig → get IPv4 address
+Update mobile/config.js with new IP
+Double click start.bat
+Wait for all 3 servers to start
+Open Expo Go on phone → scan QR code
+
+During presentation:
+
+Show login page on laptop → login as admin
+On phone → login as driver → start monitoring
+Shake phone → show predictions appearing live on dashboard
+Show Aggressive alert popping up on both phone and dashboard
+Show Manage Drivers tab → add a new driver live
+Show Alerts tab → show alert history
+
+
+What to Say to Examiner
+
+"We built a full-stack vehicle telematics system for driver behaviour analysis. The driver's smartphone acts as the sensor — reading accelerometer and gyroscope data in real time. We trained two models — Random Forest and XGBoost — both achieving 92% accuracy on a 3000 sample dataset using sliding window feature extraction. XGBoost was selected as the final model due to slightly better precision. The system classifies driving behaviour as Aggressive, Normal, or Slow every 5 seconds and alerts the admin instantly when aggressive driving is detected."
+
+
+If Examiner Asks About Epochs
+
+"Random Forest and XGBoost are tree-based models that do not use epochs. Instead we tuned n_estimators from 100 to 150 and max_depth from 8 to 10. The model converged at 92% accuracy across all configurations showing it has learned the maximum from this dataset size."
